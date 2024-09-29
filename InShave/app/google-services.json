@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "428173234096",
+    "project_id": "inshave-a13a6",
+    "storage_bucket": "inshave-a13a6.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:428173234096:android:f8c14dd099bc85482fd075",
+        "android_client_info": {
+          "package_name": "com.example.inshave"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAmD8RtxCLvMf5mPHenxd6lOOtg5bbxf5M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
