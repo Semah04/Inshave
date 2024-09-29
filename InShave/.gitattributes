@@ -1,0 +1,12 @@
+# Normalise les fins de ligne pour tous les fichiers texte
+* text=auto
+
+# Assure les fins de ligne LF pour les fichiers source Java, XML, JSON
+*.java text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+
+# Exclure les fichiers binaires des règles de normalisation
+*.png binary
+*.jpg binary
+*.gif binary
