@@ -1,5 +1,6 @@
 [versions]
 agp = "8.6.0"
+room = "2.5.2"
 firebaseBom = "33.3.0"
 firebaseAuth = "23.0.0"
 firebasedatabase = "21.0.0"
@@ -10,9 +11,15 @@ appcompat = "1.7.0"
 material = "1.12.0"
 activity = "1.9.2"
 constraintlayout = "2.1.4"
+cardView = "1.0.0"
 
 
 [libraries]
+
+room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+
+
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-auth = { group = "com.google.firebase", name = "firebase-auth-ktx", version.ref = "firebaseAuth" }
 firebase-database = { group = "com.google.firebase", name = "firebase-database-ktx", version.ref = "firebasedatabase" }
@@ -23,6 +30,8 @@ appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "a
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
 constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
+cardview = { group = "androidx.cardview", name = "cardview",version.ref = "cardView" }
+
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -45,6 +45,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Champ de saisie pour le mot de passe -->
@@ -62,6 +64,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Bouton de connexion -->
@@ -75,6 +79,8 @@
         android:textColor="@color/white"
         android:padding="12dp"
         android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Lien vers la page d'inscription -->

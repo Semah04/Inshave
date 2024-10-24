@@ -1,0 +1,18 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Border color and width -->
+    <solid android:color="@android:color/transparent" />
+
+    <stroke
+        android:width="2dp"
+        android:color="@color/black" /> <!-- Replace primaryColor with your desired color -->
+
+    <!-- Rounded corners -->
+    <corners android:radius="4dp" />
+
+    <!-- Padding inside the shape -->
+    <padding
+        android:left="2dp"
+        android:top="2dp"
+        android:right="2dp"
+        android:bottom="2dp" />
+</shape>
