@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">InShave</string>
+    <string name="change_profile_picture">Change Profile Picture</string>
+    <string name="first_name_hint">First Name</string>
+    <string name="last_name_hint">Last Name</string>
+    <string name="email_hint">Email</string>
+    <string name="phone_hint">Phone Number</string>
+    <string name="birthdate_hint">Birthdate (YYYY-MM-DD)</string>
+    <string name="password_hint">New Password</string>
+    <string name="profile_image_desc">profile_image_desc</string>
+
 </resources>

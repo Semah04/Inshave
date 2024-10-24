@@ -38,7 +38,10 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
-        tools:ignore="HardcodedText" />
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        tools:ignore="HardcodedText"
+        />
 
     <!-- Last Name input field with placeholder -->
     <EditText
@@ -55,6 +58,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Email input field with placeholder -->
@@ -72,6 +77,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
 
@@ -89,6 +96,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Password input field with placeholder -->
@@ -106,6 +115,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Confirm password input field with placeholder -->
@@ -123,6 +134,8 @@
         android:padding="12dp"
         android:textColor="@color/black"
         android:textSize="16sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
 
@@ -137,6 +150,8 @@
         android:textColor="@color/white"
         android:padding="12dp"
         android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
     <!-- Link to login page -->
@@ -152,6 +167,8 @@
         android:text="Already have an account? Log in"
         android:textColor="@color/black"
         android:textSize="14sp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
 </LinearLayout>
