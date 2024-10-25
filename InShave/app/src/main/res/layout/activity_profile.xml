@@ -23,7 +23,7 @@
             android:orientation="vertical">
 
             <ImageView
-                android:id="@+id/profileImage"
+                android:id="@+id/Image"
                 style="@style/ProfileImageStyle"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
@@ -75,7 +75,7 @@
                         android:src="@drawable/iconname" />
 
                     <TextView
-                        android:id="@+id/firstNameField"
+                        android:id="@+id/firstName"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -99,7 +99,7 @@
                         android:src="@drawable/iconname" />
 
                     <TextView
-                        android:id="@+id/lastNameField"
+                        android:id="@+id/lastName"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -121,7 +121,7 @@
                         android:src="@drawable/ic_email_icon" />
 
                     <TextView
-                        android:id="@+id/emailField"
+                        android:id="@+id/email"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -143,7 +143,7 @@
                         android:src="@drawable/ic_phone_icon" />
 
                     <TextView
-                        android:id="@+id/phoneField"
+                        android:id="@+id/phone"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -165,7 +165,7 @@
                         android:src="@drawable/ic_calendar_icon" />
 
                     <TextView
-                        android:id="@+id/birthdateField"
+                        android:id="@+id/birthdate"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"

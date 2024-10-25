@@ -39,9 +39,9 @@ dependencies {
     implementation(libs.constraintlayout)
 
     // Firebase BOM
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.auth)
-    implementation(libs.firebase.database)
+//    implementation(platform(libs.firebase.bom))
+//    implementation(libs.firebase.auth)
+//    implementation(libs.firebase.database)
 
     // Testing
     testImplementation(libs.junit)
