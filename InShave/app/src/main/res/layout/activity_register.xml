@@ -83,7 +83,7 @@
 
 
     <EditText
-        android:id="@+id/phone"
+        android:id="@+id/phoneField"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
@@ -119,24 +119,6 @@
         android:layout_marginEnd="16dp"
         tools:ignore="HardcodedText" />
 
-    <!-- Confirm password input field with placeholder -->
-    <EditText
-        android:id="@+id/confirmPasswordField"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:background="@drawable/rounded_edittext"
-        android:backgroundTint="@color/silver"
-        android:hint="Confirm Password"
-        android:textColorHint="@color/black"
-        android:inputType="textPassword"
-        android:minHeight="48dp"
-        android:padding="12dp"
-        android:textColor="@color/black"
-        android:textSize="16sp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        tools:ignore="HardcodedText" />
 
 
     <!-- Signup button -->

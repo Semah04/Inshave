@@ -2,6 +2,7 @@ package com.example.inshave.entities;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "users")
@@ -25,6 +26,15 @@ public class User {
     private String password;
 
     // Constructor
+    @Ignore
+    public User( String firstName, String lastName, String email, String phone, String password) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.email = email;
+        this.phone = phone;
+        this.password = password;
+    }
+    @Ignore
     public User(int id, String firstName, String lastName, String email, String phone, String password) {
         this.id = id;
         this.firstName = firstName;
@@ -32,6 +42,9 @@ public class User {
         this.email = email;
         this.phone = phone;
         this.password = password;
+    }
+    public User (){
+
     }
 
     // Getters

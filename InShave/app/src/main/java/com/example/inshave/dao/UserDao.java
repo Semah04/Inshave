@@ -1,10 +1,11 @@
 package com.example.inshave.dao;
 
+import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 
 import com.example.inshave.entities.User;
-
+@Dao
 public interface UserDao {
     @Insert
     void insert(User user);

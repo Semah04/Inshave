@@ -32,7 +32,7 @@
 
 
     <EditText
-        android:id="@+id/emailField"
+        android:id="@+id/email"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp"
@@ -51,7 +51,7 @@
 
     <!-- Champ de saisie pour le mot de passe -->
     <EditText
-        android:id="@+id/passwordField"
+        android:id="@+id/password"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
