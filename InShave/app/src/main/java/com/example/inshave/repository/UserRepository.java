@@ -2,6 +2,8 @@ package com.example.inshave.repository;
 
 import android.app.Application;
 
+import androidx.lifecycle.LiveData;
+
 import com.example.inshave.dao.UserDao;
 import com.example.inshave.database.AppDatabase;
 import com.example.inshave.entities.User;
@@ -16,14 +18,23 @@ public class UserRepository {
     }
 
     public void insertUser(User user) {
-        userDao.insert(user); // Assure-toi que cette méthode est bien définie
+        new Thread(() -> userDao.insert(user)).start();
     }
 
     public User getUserByEmail(String email) {
-        return userDao.checkUserExistence(email); // Assure-toi que cette méthode est bien définie
+        return userDao.checkUserExistence(email);
     }
 
     public User loginUser(String email, String password) {
-        return userDao.login(email, password); // Assure-toi que cette méthode est bien définie
+        return userDao.login(email, password);
     }
+
+    public LiveData<User> getUserById(int id) {
+        return userDao.findUserById(id);
+    }
+
+    public void updateUser(User user) {
+        new Thread(() -> userDao.updateUser(user)).start();
+    }
+
 }

@@ -25,6 +25,7 @@ public class User {
     @ColumnInfo(name = "password")
     private String password;
 
+
     // Constructor
     @Ignore
     public User( String firstName, String lastName, String email, String phone, String password) {
@@ -34,20 +35,25 @@ public class User {
         this.phone = phone;
         this.password = password;
     }
+
+
+
     @Ignore
-    public User(int id, String firstName, String lastName, String email, String phone, String password) {
+    public User(int id, String firstName, String lastName, String phone, String email, String password) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.email = email;
         this.phone = phone;
+        this.email = email;
         this.password = password;
     }
     public User (){
 
     }
 
+
     // Getters
+
     public int getId() {
         return id;
     }

@@ -1,6 +1,8 @@
 package com.example.inshave.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +24,12 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        //test commit git
+        // navigate to register
+        TextView registerTxt = findViewById(R.id.button2);
+        registerTxt.setOnClickListener(view -> {
+            Intent intent = new Intent(MainActivity.this, profile.class);
+            startActivity(intent);
+        });
 
     }
 

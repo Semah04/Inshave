@@ -1,6 +1,7 @@
 package com.example.inshave.ui;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -35,7 +36,7 @@ public class Login extends AppCompatActivity {
             return insets;
         });
 
-        // navigate to register
+        // Navigate to register
         TextView registerTxt = findViewById(R.id.signUpLink);
         registerTxt.setOnClickListener(view -> {
             Intent intent = new Intent(Login.this, Register.class);
@@ -51,9 +52,17 @@ public class Login extends AppCompatActivity {
                 userViewModel.loginUser(email, password, user -> {
                     if (user != null) {
                         Toast.makeText(this, "Connexion réussie", Toast.LENGTH_SHORT).show();
+
+                        // Sauvegarde de l'ID utilisateur dans SharedPreferences
+                        SharedPreferences sharedPreferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
+                        SharedPreferences.Editor editor = sharedPreferences.edit();
+                        editor.putInt("userId", user.getId()); // Sauvegarder l'ID utilisateur
+                        editor.apply();
+
                         // Redirection vers l'écran principal après la connexion
                         Intent intent = new Intent(Login.this, MainActivity.class);
                         startActivity(intent);
+                        finish(); // Terminer l'activité de connexion
                     } else {
                         Toast.makeText(this, "Identifiants incorrects", Toast.LENGTH_SHORT).show();
                     }
