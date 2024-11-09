@@ -6,18 +6,19 @@ import android.os.Looper;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
 
 import com.example.inshave.entities.User;
 import com.example.inshave.repository.UserRepository;
 
 public class UserViewModel extends AndroidViewModel {
     private final UserRepository userRepository;
-    private final Handler mainHandler; // Declare a Handler
+    private final Handler mainHandler;
 
     public UserViewModel(@NonNull Application application) {
         super(application);
         userRepository = new UserRepository(application);
-        mainHandler = new Handler(Looper.getMainLooper()); // Initialize the Handler with the main looper
+        mainHandler = new Handler(Looper.getMainLooper());
     }
 
     public void registerUser(User user, UserRegistrationCallback callback) {
@@ -25,7 +26,6 @@ public class UserViewModel extends AndroidViewModel {
             User existingUser = userRepository.getUserByEmail(user.getEmail());
             boolean isRegistered = existingUser == null;
 
-            // Post the result to the main thread using the Handler
             mainHandler.post(() -> callback.onUserRegistered(isRegistered));
 
             if (isRegistered) {
@@ -38,9 +38,16 @@ public class UserViewModel extends AndroidViewModel {
         new Thread(() -> {
             User user = userRepository.loginUser(email, password);
 
-            // Post the result to the main thread using the Handler
             mainHandler.post(() -> callback.onLoginResult(user));
         }).start();
+    }
+
+    public LiveData<User> getUserById(int userId) {
+        return userRepository.getUserById(userId);
+    }
+
+    public void updateUser(User user) {
+        new Thread(() -> userRepository.updateUser(user)).start();
     }
 
     public interface UserRegistrationCallback {
@@ -50,4 +57,5 @@ public class UserViewModel extends AndroidViewModel {
     public interface UserLoginCallback {
         void onLoginResult(User user);
     }
+
 }
