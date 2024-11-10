@@ -14,7 +14,7 @@
             android:id="@+id/newsImage"
             android:layout_width="match_parent"
             android:layout_height="200dp"
-            app:srcCompat="@drawable/ic_news1"
+            app:srcCompat="@drawable/inshave"
             android:scaleType="centerCrop" />
 
         <LinearLayout

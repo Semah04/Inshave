@@ -9,7 +9,9 @@
         android:id="@+id/rvNews"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        tools:listitem="@layout/single_item_news"
-        android:layout_margin="5dp" />
+        android:layout_margin="5dp"
+        tools:layout_editor_absoluteX="-25dp"
+        tools:layout_editor_absoluteY="-271dp"
+        tools:listitem="@layout/single_item_news" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

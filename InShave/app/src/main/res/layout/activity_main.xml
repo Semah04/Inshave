@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity">
+    tools:context=".ui.MainActivity">
 
     <include
         android:id="@+id/toolbar"
@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="2dp"
-        android:weightSum="3"
+        android:weightSum="4"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar">
@@ -40,8 +40,15 @@
             android:layout_height="wrap_content"
             android:layout_margin="2dp"
             android:layout_weight="1"
-            android:text="@string/events" />
-
+            android:text="@string/services" />
+        <Button
+            android:id="@+id/btnfavoris"
+            style="?android:attr/buttonBarButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="2dp"
+            android:layout_weight="1"
+            android:text="favoris" />
         <Button
             android:id="@+id/btnProfile"
             style="?android:attr/buttonBarButtonStyle"
@@ -69,7 +76,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/materialDivider"
-        android:name="tn.esprit.nascar.fragment.NewsFragment"
+    android:name="com.example.inshave.fragment.NewsFragment"
         tools:layout="@layout/fragment_news" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
