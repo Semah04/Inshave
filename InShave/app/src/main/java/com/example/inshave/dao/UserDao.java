@@ -23,4 +23,5 @@ public interface UserDao {
     User getUserById(int userId);
     @Query("SELECT * FROM users WHERE id = :userId LIMIT 1")
     LiveData<User> findUserById(int userId);
+    
 }

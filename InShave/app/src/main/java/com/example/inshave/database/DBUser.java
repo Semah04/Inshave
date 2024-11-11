@@ -7,23 +7,22 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
 import com.example.inshave.dao.UserDao;
-import com.example.inshave.entities.Events;
 import com.example.inshave.entities.User;
 
 @Database(entities = {User.class}, version = 1)
-public  abstract class AppDatabase extends RoomDatabase {
+public  abstract class DBUser extends RoomDatabase {
     // Ajouter les DAOs correspondants
     public abstract UserDao userDao();
 
 
-    private static volatile AppDatabase INSTANCE;
+    private static volatile DBUser INSTANCE;
 
-    public static AppDatabase getDatabase(final Context context) {
+    public static DBUser getDatabase(final Context context) {
         if (INSTANCE == null) {
-            synchronized (AppDatabase.class) {
+            synchronized (DBUser.class) {
                 if (INSTANCE == null) {
                     INSTANCE = Room.databaseBuilder(context.getApplicationContext(),
-                                    AppDatabase.class, "app_database")
+                                    DBUser.class, "users_db")
                             .fallbackToDestructiveMigration()
                             .build();
                 }

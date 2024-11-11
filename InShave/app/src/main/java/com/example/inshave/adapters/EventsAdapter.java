@@ -1,27 +1,39 @@
 package com.example.inshave.adapters;
 
+
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.res.Resources;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-import androidx.annotation.NonNull;
+import android.widget.Toast;
+
+import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.inshave.database.AppDatabase1;
+
+import com.example.inshave.R;
+import com.example.inshave.database.DBHelper;
 import com.example.inshave.databinding.SingleItemEventsBinding;
-import com.example.inshave.entities.Events;
-import com.google.android.material.snackbar.Snackbar;
+import com.example.inshave.entities.AppService;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.EventsHolder> {
+public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.EventsHolder>  {
 
-    private List<Events> eventsList;
+    private Context context;
+    private List<AppService> appServiceList;
     private ExecutorService executorService; // Executor for background tasks
 
-    public EventsAdapter(List<Events> eventsList) {
-        this.eventsList = eventsList;
+    public EventsAdapter(List<AppService> appServiceList , Context context) {
+        this.appServiceList = appServiceList;
+        this.context = context ;
         executorService = Executors.newSingleThreadExecutor(); // Single thread executor for background tasks
     }
+
 
     @Override
     public EventsHolder onCreateViewHolder(ViewGroup parent, int viewType) {
@@ -29,38 +41,37 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.EventsHold
         return new EventsHolder(binding);
     }
 
+    public   Drawable getDrawable(String name) {
+
+        int resourceId = this.context.getResources().getIdentifier(name, "drawable", context.getPackageName());
+        return context.getResources().getDrawable(resourceId);
+    }
     @Override
-    public void onBindViewHolder(EventsHolder holder, int position) {
-        Events event = eventsList.get(position);
+    public void onBindViewHolder(EventsHolder holder,
+                                 @SuppressLint("RecyclerView") int position) {
+        AppService event = appServiceList.get(position);
         holder.binding.eventTitle.setText(event.getTitle());
         holder.binding.eventDescription.setText(event.getDescription());
-        holder.binding.eventImage.setImageResource(event.getImageRes());
+
+        holder.binding.eventImage.setImageDrawable(getDrawable(event.getImageRes()));
 
         holder.binding.btnAddBookmark.setOnClickListener(v -> {
             executorService.execute(new Runnable() {
                 @Override
                 public void run() {
-                    // Perform database operation on background thread
-                    if (AppDatabase1.getInstance(holder.itemView.getContext()).eventDao().getFindEventById(event.getId()) == null) {
-                        AppDatabase1.getInstance(holder.itemView.getContext()).eventDao().insertEvent(event);
-                        Snackbar.make(holder.itemView, "This event is added in bookmark!", Snackbar.LENGTH_SHORT).show();
-                    } else {
-                        // Display Snackbar on the main thread
-                        holder.itemView.post(new Runnable() {
-                            @Override
-                            public void run() {
-                                Snackbar.make(holder.itemView, "This event is already in bookmark!", Snackbar.LENGTH_SHORT).show();
-                            }
-                        });
-                    }
-                }
+                        AppService service = appServiceList.get(position);
+                    DBHelper dbHelper = new DBHelper(context);
+                    dbHelper.addToFav(1, service.getId());
+                 }
             });
         });
     }
 
+
+
     @Override
     public int getItemCount() {
-        return eventsList.size();
+        return appServiceList.size();
     }
 
     public class EventsHolder extends RecyclerView.ViewHolder {

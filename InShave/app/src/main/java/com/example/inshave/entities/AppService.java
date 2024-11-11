@@ -1,29 +1,22 @@
 package com.example.inshave.entities;
 
-import androidx.annotation.DrawableRes;
-import androidx.room.Entity;
-import androidx.room.PrimaryKey;
 
-@Entity(tableName = "eventTable")
-public class Events {
+public class AppService {
 
-    @PrimaryKey(autoGenerate = true)
     private int id;
-
-    @DrawableRes
-    private int imageRes;
-
+    private String  imageRes;
     private String title;
     private String description;
+    private String price ;
 
-    public Events(int id, int imageRes, String title, String description) {
+    public AppService(int id,String title, String description, String imageRes,  String price) {
         this.id = id;
         this.imageRes = imageRes;
         this.title = title;
         this.description = description;
+        this.price = price;
     }
 
-    // Getters and Setters
     public int getId() {
         return id;
     }
@@ -32,11 +25,11 @@ public class Events {
         this.id = id;
     }
 
-    public int getImageRes() {
+    public String  getImageRes() {
         return imageRes;
     }
 
-    public void setImageRes(int imageRes) {
+    public void setImageRes(String imageRes) {
         this.imageRes = imageRes;
     }
 
@@ -54,5 +47,13 @@ public class Events {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getPrice() {
+        return price;
+    }
+
+    public void setPrice(String price) {
+        this.price = price;
     }
 }

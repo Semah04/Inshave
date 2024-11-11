@@ -5,7 +5,7 @@ import android.app.Application;
 import androidx.lifecycle.LiveData;
 
 import com.example.inshave.dao.UserDao;
-import com.example.inshave.database.AppDatabase;
+import com.example.inshave.database.DBUser;
 import com.example.inshave.entities.User;
 
 
@@ -13,9 +13,14 @@ public class UserRepository {
     private final UserDao userDao;
 
     public UserRepository(Application application) {
-        AppDatabase db = AppDatabase.getDatabase(application);
+        DBUser db = DBUser.getDatabase(application);  // This needs Application context
         userDao = db.userDao();
     }
+    public String getUserFullName(int userId) {
+        User user = userDao.getUserById(userId);  // Returns User object
+        return user != null ? user.getFirstName() + " " + user.getLastName() : "";
+    }
+
 
     public void insertUser(User user) {
         new Thread(() -> userDao.insert(user)).start();
