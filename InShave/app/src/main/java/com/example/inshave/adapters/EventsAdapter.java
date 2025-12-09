@@ -40,7 +40,6 @@ public class EventsAdapter extends RecyclerView.Adapter<EventsAdapter.EventsHold
         SingleItemEventsBinding binding = SingleItemEventsBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
         return new EventsHolder(binding);
     }
-
     public   Drawable getDrawable(String name) {
 
         int resourceId = this.context.getResources().getIdentifier(name, "drawable", context.getPackageName());
